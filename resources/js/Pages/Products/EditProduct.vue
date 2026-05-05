@@ -1,12 +1,12 @@
 <template>
   <AuthenticatedLayout>
     <div class="p-6 max-w-3xl mx-auto">
-      <!-- Heading -->
+ 
       <h1 class="text-xl font-bold mb-6 mt-2">Edit Product</h1>
 
-      <!-- Step Indicator -->
+
       <ol class="flex flex-col sm:flex-row sm:justify-between items-center w-full text-sm font-medium text-center sm:text-base mb-6">
-        <!-- Step 1 -->
+     
         <li class="flex-1 flex flex-col sm:flex-row sm:items-center mb-4 sm:mb-0">
           <div class="flex items-center w-full sm:w-auto">
             <div
