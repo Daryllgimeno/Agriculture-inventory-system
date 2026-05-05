@@ -6,7 +6,7 @@ import { Link } from '@inertiajs/vue3'
 import ProductModal from '@/Pages/Products/ProductModal.vue'
 
 
-// Reactive state
+
 const products = ref({ data: [], current_page: 1, last_page: 1 })
 const selectedCategory = ref('')
 const keyword = ref('')
@@ -14,17 +14,17 @@ const allCategories = ref([])
 const loading = ref(false)
 const showCreateModal = ref(false)
 
-// Modal state
+
 const showModal = ref(false)
 const modalImage = ref('')
 const modalAlt = ref('')
 
-// Bulk mode & selection
+
 const bulkMode = ref(false)
 const selectedProducts = ref([])
 const selectAll = ref(false)
 
-// Fetch products
+
 const fetchProducts = async (page = 1) => {
   loading.value = true
   try {
@@ -37,7 +37,6 @@ const fetchProducts = async (page = 1) => {
     })
     products.value = res.data
 
-    // If select all is active, keep checkboxes selected
     if (bulkMode.value && selectAll.value) {
       selectedProducts.value = products.value.data.map(p => p.id)
     }
@@ -48,7 +47,7 @@ const fetchProducts = async (page = 1) => {
   }
 }
 
-// Fetch categories
+
 const fetchCategories = async () => {
   try {
     const res = await axios.get('/api/categories')
@@ -65,7 +64,7 @@ const deleteProduct = async (id) => {
   fetchProducts(products.value.current_page)
 }
 
-// Bulk delete
+
 const bulkDelete = async () => {
   if (!selectedProducts.value.length) return alert("No products selected")
   if (!confirm(`Are you sure you want to delete ${selectedProducts.value.length} products?`)) return
@@ -81,7 +80,7 @@ const bulkDelete = async () => {
   }
 }
 
-// Modal
+
 const openModal = (img, name) => {
   modalImage.value = `/storage/${img}`
   modalAlt.value = name
@@ -89,13 +88,13 @@ const openModal = (img, name) => {
 }
 const closeModal = () => showModal.value = false
 
-// Clear search
+
 const clearSearch = () => {
   keyword.value = ''
   fetchProducts()
 }
 
-// Select all toggle
+
 const toggleSelectAll = () => {
   if (selectAll.value) {
     selectedProducts.value = products.value.data.map(p => p.id)
@@ -104,7 +103,6 @@ const toggleSelectAll = () => {
   }
 }
 
-// On mount
 onMounted(() => {
   fetchProducts()
   fetchCategories()
@@ -116,10 +114,9 @@ onMounted(() => {
   <template #default>
     <div class="max-w-6xl mx-auto px-4 py-4">
 
-      <!-- Search, Category & Buttons -->
 <div class="flex flex-wrap items-center gap-2 mb-4">
   
-  <!-- Search -->
+
   <div class="relative">
     <input
       v-model="keyword"
@@ -137,7 +134,7 @@ onMounted(() => {
     </button>
   </div>
 
-  <!-- Category -->
+  
   <select
     v-model="selectedCategory"
     @change="fetchProducts"
