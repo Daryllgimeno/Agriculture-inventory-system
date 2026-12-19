@@ -34,10 +34,10 @@ const logout = () => {
             <span class="text-lg">Products</span>
           </Link>
 
-          
 
-        
-       
+
+
+
         </nav>
       </div>
 
@@ -48,15 +48,15 @@ const logout = () => {
           class="w-full flex items-center px-3 py-2 gap-3 bg-red-500 text-white rounded-lg hover:bg-red-600 transition text-lg"
           :disabled="form.processing"
         >
-          <LogOut class="w-7 h-7 mr-2" />
-          Logout
+          <LogOut class="w-7 h-7 mr-2" />s
+          Logsout
         </button>
       </div>
     </aside>
 
     <!-- Main content -->
     <div class="flex-1 flex flex-col">
-     
+
 
       <!-- Page Content -->
       <main class="flex-1 p-6 bg-gray-100">
